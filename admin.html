@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Renix</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ═══════════════ PASSWORD GATE ═══════════════ -->
+    <div id="adminGate" class="admin-gate">
+        <div class="admin-gate__box">
+            <h1>Admin Panel</h1>
+            <p>Enter password to access the panel</p>
+            <input type="password" id="adminPassword" class="admin-gate__input" placeholder="Password" autocomplete="off">
+            <p id="adminError" class="admin-gate__error">Incorrect password. Try again.</p>
+            <button onclick="window.adminLogin()" class="admin-btn" style="width:100%">Unlock</button>
+        </div>
+    </div>
+
+    <!-- ═══════════════ ADMIN PANEL ═══════════════ -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-panel__header">
+            <h1>Renix Admin</h1>
+            <a href="index.html">← Back to Site</a>
+        </div>
+
+        <!-- Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="portfolio">Portfolio Items</button>
+            <button class="admin-tab" data-tab="submissions">Submissions</button>
+            <button class="admin-tab" data-tab="settings">Settings</button>
+        </div>
+
+        <!-- ─── TAB: Portfolio ─── -->
+        <div id="tab-portfolio" class="admin-section active">
+            <div class="admin-form">
+                <h3 id="formTitle">Add New Item</h3>
+                <input type="hidden" id="editItemId">
+                <div class="form-group">
+                    <label for="itemTitle">Title</label>
+                    <input type="text" id="itemTitle" placeholder="Enter item title">
+                </div>
+                <div class="form-group">
+                    <label for="itemDesc">Description</label>
+                    <textarea id="itemDesc" rows="3" placeholder="Describe this piece..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemCurrency">Currency</label>
+                        <select id="itemCurrency">
+                            <option value="robux">Robux (R$)</option>
+                            <option value="usd">USD ($)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemPrice">Price (leave empty if not for sale)</label>
+                        <input type="text" id="itemPrice" placeholder="e.g. 5000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>For Sale</label>
+                    <div class="toggle-group">
+                        <input type="checkbox" id="itemForSale" class="toggle">
+                        <label for="itemForSale" style="color:var(--text-secondary);font-size:0.85rem;">Enable sale</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Media Files (images and/or videos)</label>
+                    <div class="file-upload" id="fileUploadArea">
+                        <input type="file" id="itemFile" accept="image/*,video/*" multiple>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p>Click or drag to upload images & videos (max 5MB each)</p>
+                        <p class="file-name" id="fileName"></p>
+                    </div>
+                    <div id="mediaPreviewList" class="media-preview-list"></div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button onclick="window.saveItem()" class="admin-btn">Save Item</button>
+                    <button onclick="window.resetForm()" class="admin-btn" style="background:var(--bg-elevated);border:1px solid var(--border);">Cancel</button>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom:16px;color:var(--text-primary);">Existing Items</h3>
+            <div id="adminItemsList"></div>
+        </div>
+
+        <!-- ─── TAB: Submissions ─── -->
+        <div id="tab-submissions" class="admin-section">
+            <div id="submissionsList"></div>
+        </div>
+
+        <!-- ─── TAB: Settings ─── -->
+        <div id="tab-settings" class="admin-section">
+            <div class="admin-form">
+                <h3>Site Settings</h3>
+                <div class="form-group">
+                    <label for="settingTagline">Tagline / Subtitle</label>
+                    <input type="text" id="settingTagline" placeholder="Roblox Developer & Builder">
+                </div>
+                <div class="form-group">
+                    <label for="settingAbout">About Text</label>
+                    <textarea id="settingAbout" rows="4" placeholder="Write something about yourself..."></textarea>
+                </div>
+                <button onclick="window.saveSettings()" class="admin-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

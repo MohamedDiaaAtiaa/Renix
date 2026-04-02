@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renix — Roblox Developer Portfolio</title>
+    <meta name="description" content="Professional Roblox developer portfolio for Renix. Browse my builds, maps, and creations. Available for commissions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ═══════════════════════ HERO SECTION ═══════════════════════ -->
+    <section id="hero" class="hero">
+        <div class="hero__banner">
+            <img src="ImageArtifacts/Banner.png" alt="Renix Banner" class="hero__banner-img">
+            <div class="hero__banner-overlay"></div>
+        </div>
+        <div class="hero__profile">
+            <div class="hero__pfp-ring">
+                <img src="ImageArtifacts/PFP.png" alt="Renix Profile Picture" class="hero__pfp">
+                <span class="hero__status-dot"></span>
+            </div>
+            <div class="hero__info">
+                <h1 class="hero__name">Renix</h1>
+                <p id="heroTagline" class="hero__tagline">Roblox Developer &amp; Builder</p>
+                <p id="heroAbout" class="hero__about"></p>
+                <div class="hero__links">
+                    <a href="https://www.roblox.com/users/profile?username=R3nikx" target="_blank" rel="noopener" class="hero__link" title="Roblox Profile">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M5.164 0L0 18.576 18.836 24 24 5.424 5.164 0zm7.488 15.062l-3.9-1.014 1.014-3.9 3.9 1.014-1.014 3.9z"/></svg>
+                        <span>R3nikx</span>
+                    </a>
+                    <a href="https://discord.com/users/R3nikx" target="_blank" rel="noopener" class="hero__link" title="Discord Profile">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        <span>R3nikx</span>
+                    </a>
+                </div>
+                <button class="hero__cta" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+                    <span>View My Work</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ PORTFOLIO SECTION ═══════════════════ -->
+    <section id="portfolio" class="portfolio">
+        <div class="portfolio__header">
+            <h2 class="section-title">Portfolio</h2>
+            <div class="portfolio__controls">
+                <div class="portfolio__filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="sale">For Sale</button>
+                </div>
+                <select id="sortSelect" class="portfolio__sort">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="price-low">Price: Low → High</option>
+                    <option value="price-high">Price: High → Low</option>
+                </select>
+            </div>
+        </div>
+        <div id="portfolioGrid" class="portfolio__grid">
+            <!-- Items rendered by JS -->
+        </div>
+        <div id="emptyState" class="portfolio__empty" style="display:none;">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <p>No items to display</p>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ GALLERY / LIGHTBOX MODAL ═══════════════════ -->
+    <div id="gallery" class="gallery" role="dialog" aria-hidden="true">
+        <button class="gallery__close" aria-label="Close gallery">&times;</button>
+        <button class="gallery__prev" aria-label="Previous">&#10094;</button>
+        <button class="gallery__next" aria-label="Next">&#10095;</button>
+        <div class="gallery__counter" id="galleryCounter"></div>
+        <div class="gallery__content" id="galleryContent">
+            <!-- Dynamic: img or video -->
+        </div>
+        <div id="galleryCaption" class="gallery__caption"></div>
+    </div>
+
+    <!-- ═══════════════════ CONTACT / BUY MODAL ═══════════════════ -->
+    <div id="contactModal" class="contact-modal" role="dialog" aria-hidden="true">
+        <div class="contact-modal__box">
+            <button class="contact-modal__close" aria-label="Close form">&times;</button>
+            <h3 class="contact-modal__title">Contact to Buy</h3>
+            <p id="contactItemRef" class="contact-modal__ref"></p>
+            <form id="contactForm" class="contact-modal__form">
+                <input type="hidden" id="contactItemId" name="itemId">
+                <div class="form-group">
+                    <label for="contactName">Your Name</label>
+                    <input type="text" id="contactName" name="name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="contactDiscord">Discord / Email</label>
+                    <input type="text" id="contactDiscord" name="contact" required placeholder="your_username or email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" name="message" rows="4" required placeholder="Tell me what you'd like..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Send Inquiry</button>
+            </form>
+            <div id="contactSuccess" class="contact-modal__success" style="display:none;">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#4ade80" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <p>Your inquiry has been sent! I'll get back to you soon.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ CONTACT SECTION ═══════════════════ -->
+    <section id="contact" class="contact-section">
+        <div class="contact-section__inner">
+            <div class="contact-section__info">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="contact-section__desc">Have a project in mind? Want to commission a build? Feel free to reach out — I'd love to hear from you.</p>
+                <div class="contact-section__socials">
+                    <a href="https://www.roblox.com/users/profile?username=R3nikx" target="_blank" rel="noopener" class="hero__link">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M5.164 0L0 18.576 18.836 24 24 5.424 5.164 0zm7.488 15.062l-3.9-1.014 1.014-3.9 3.9 1.014-1.014 3.9z"/></svg>
+                        <span>Roblox</span>
+                    </a>
+                    <a href="https://discord.com/users/R3nikx" target="_blank" rel="noopener" class="hero__link">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        <span>Discord</span>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-section__form-wrap">
+                <form id="siteContactForm" class="contact-section__form">
+                    <div class="form-group">
+                        <label for="siteContactName">Your Name</label>
+                        <input type="text" id="siteContactName" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="siteContactEmail">Discord / Email</label>
+                        <input type="text" id="siteContactEmail" name="contact" required placeholder="your_username or email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="siteContactMsg">Message</label>
+                        <textarea id="siteContactMsg" name="message" rows="5" required placeholder="Tell me about your project or idea..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+                <div id="siteContactSuccess" class="contact-modal__success" style="display:none;">
+                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#4ade80" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <p>Message sent! I'll get back to you soon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <p class="footer__brand">Renix</p>
+            <div class="footer__links">
+                <a href="https://www.roblox.com/users/profile?username=R3nikx" target="_blank" rel="noopener">Roblox</a>
+                <a href="https://discord.com/users/R3nikx" target="_blank" rel="noopener">Discord</a>
+            </div>
+            <p class="footer__copy">&copy; 2026 Renix. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
